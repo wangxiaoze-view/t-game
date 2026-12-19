@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.aaa-preview/
+.DS_Store
+*.log

@@ -1,0 +1,24 @@
+{
+  "name": "roam-valley",
+  "version": "1.0.0",
+  "description": "晴湾漫游 · Three.js 单人山谷探索游戏",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write \"src/**/*.{js,css}\" \"tools/*.js\" index.html"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "lucide": "^1.94.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3",
+    "vite": "^8.4.4"
+  },
+  "private": true
+}

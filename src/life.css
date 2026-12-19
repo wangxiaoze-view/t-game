@@ -1,0 +1,132 @@
+#interact,
+#rest {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--gap) + 66px);
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  background: rgba(22, 56, 53, 0.9);
+  border: 1px solid #fff8;
+  border-radius: 26px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-size: 15px;
+  box-shadow: 0 4px 15px #132d3436;
+}
+#interact:hover,
+#rest:hover {
+  background: #246960;
+}
+#interact kbd,
+#rest kbd {
+  color: #ffe196;
+}
+#hud:has(#check:not([hidden])) #interact,
+#rest {
+  bottom: calc(var(--gap) + 124px);
+}
+#hud.inside
+  :is(#mapButton, #regions, #progress, #journal, #jump, #hints, #settings),
+#hud.riding
+  :is(
+    #jump,
+    #stick,
+    #hints,
+    #regions,
+    #journal,
+    #progress,
+    #mapButton,
+    #settings
+  ) {
+  display: none;
+}
+#panel.encounter {
+  width: min(420px, 93vw);
+}
+#panel .venueLink {
+  width: 100%;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  text-align: left;
+  border-radius: 13px;
+  background: #193d3b;
+  color: #fff6e6;
+  margin: 0 0 12px;
+  align-items: center;
+}
+#panel .venueLink:hover {
+  background: #245854;
+}
+#panel .venueLink small {
+  color: #eec799;
+  font-size: 12px;
+}
+#panel .venueLink strong {
+  grid-area: 1/2/3;
+  align-self: center;
+  font-size: 14px;
+}
+#panel.encounter .souvenirLine {
+  color: #965e27;
+  font-weight: 600;
+  border-left: 3px solid #d29f5c;
+  padding-left: 12px;
+}
+#hud.inside #location {
+  background: rgba(19, 40, 38, 0.68);
+  padding: 8px 16px;
+  border-radius: 18px;
+}
+#hud.inside #interact,
+#hud.inside #rest {
+  opacity: 0.88;
+}
+#panel.encounter p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 5px 0 20px;
+  color: #3c564d;
+}
+#panel.encounter .meetActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+#panel.encounter .meetActions button:not(.primary) {
+  color: #275e56;
+  padding: 10px 14px;
+  background: #e6f1e9;
+  border-radius: 22px;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  #hud #interact,
+  #hud #rest {
+    font-size: 13px;
+    padding: 10px 12px;
+    bottom: 34px;
+  }
+  #hud:has(#check:not([hidden])) #interact,
+  #hud #rest {
+    bottom: 86px;
+  }
+  #hud #interact kbd,
+  #hud #rest kbd {
+    display: none;
+  }
+}
+@media (max-height: 510px) {
+  #hud #interact {
+    bottom: 24px;
+  }
+  #hud:has(#check:not([hidden])) #interact,
+  #hud #rest {
+    bottom: 78px;
+  }
+}

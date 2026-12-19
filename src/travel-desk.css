@@ -1,0 +1,241 @@
+#wallet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 24px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 650;
+}
+#wallet svg,
+#wallet strong {
+  color: #ffda79;
+}
+#wallet svg {
+  width: 17px;
+  height: 17px;
+}
+#wallet small:empty,
+#hud.riding #wallet,
+#hud.driving #wallet {
+  display: none;
+}
+#wallet small {
+  border-left: 1px solid #ffffff70;
+  padding-left: 8px;
+  color: #ffefbd;
+}
+#panel.desk {
+  width: min(490px, 94vw);
+  background: #fffaf0;
+  overscroll-behavior: contain;
+}
+.deskRow,
+.deskActions,
+.regionStats,
+.deskFoot,
+.goals,
+.venueLink {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.deskRow,
+.regionStats,
+.deskFoot,
+.venueLink {
+  justify-content: space-between;
+}
+.deskRow {
+  margin: 10px 0;
+}
+.deskRow b {
+  font-size: 16px;
+  color: #1a514a;
+}
+.deskRow strong {
+  color: #93521f;
+}
+.deskRow b.purse {
+  font-size: 13px;
+  background: #ffe9b8;
+  border-radius: 20px;
+  padding: 4px 13px;
+  color: #844519;
+}
+.desk .tabs {
+  display: flex;
+  margin: 14px 0;
+  gap: 4px;
+  border-radius: 14px;
+  background: #e9eee6;
+  padding: 4px;
+}
+.desk .tabs button {
+  flex: 1;
+  font-weight: 650;
+  padding: 7px 0;
+  border-radius: 11px;
+}
+.desk .tabs [aria-pressed="true"] {
+  background: white;
+  color: #154f47;
+  box-shadow: 0 2px 6px #243d3021;
+}
+.desk .sampleBox {
+  border-radius: 17px;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #fff9ef,
+    #f0e2cb 74%,
+    #dacdb6
+  );
+}
+.desk .sampleBox small {
+  position: absolute;
+  right: 11px;
+  bottom: 7px;
+  pointer-events: none;
+  font-size: 11px;
+  color: #644d36;
+}
+.sample {
+  height: clamp(154px, 29dvh, 265px);
+  display: grid;
+  place-items: center;
+}
+.sample canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  position: absolute;
+  inset: 0;
+}
+.sample canvas:active {
+  cursor: grabbing;
+}
+.desk .product {
+  margin: 15px 0 0;
+}
+.desk p {
+  margin: 7px 0 18px;
+  line-height: 1.8;
+}
+.desk .speech {
+  font-size: 16px;
+  color: #304a43;
+  margin: 15px 0;
+}
+.deskActions button,
+.venueLink {
+  background: #e4eee6;
+  color: #245e51;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-weight: 650;
+}
+.deskActions .pay {
+  background: #1a5c52;
+  color: white;
+  flex: auto;
+}
+.deskActions button:hover:not(:disabled),
+.venueLink:hover {
+  filter: brightness(0.93);
+}
+.deskActions button:disabled {
+  background: #dce0d6;
+  color: #5c6d65;
+  cursor: default;
+}
+.deskFoot,
+.regionStats {
+  margin: 16px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #dddaca;
+  font-size: 13px;
+}
+.deskFoot button {
+  color: #2a6a60;
+  font-weight: 650;
+  padding: 6px 0;
+}
+.assignment {
+  background: #f5ecda;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.assignment .deskRow {
+  margin: 0 0 6px;
+}
+.goals {
+  font-size: 13px;
+  gap: 4px 14px;
+}
+.collection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.collection button {
+  border-radius: 14px;
+  height: 102px;
+  color: white;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: start;
+  padding: 10px 14px;
+  background-size: cover;
+  text-shadow: 0 1px 6px #172c36;
+}
+.collection button:disabled {
+  filter: grayscale(0.95);
+  opacity: 0.65;
+  cursor: default;
+}
+.receipts {
+  margin-bottom: 14px;
+}
+.receipts .deskRow {
+  border-bottom: 1px solid #e9e5d6;
+  padding-bottom: 6px;
+}
+.venueLink {
+  margin: 12px 0;
+  width: 100%;
+  gap: 4px;
+  font-size: 13px;
+}
+.venueLink small {
+  font-weight: 500;
+}
+@media (max-width: 760px), (max-height: 520px) {
+  #wallet {
+    font-size: 12px;
+    padding: 6px 10px;
+    gap: 5px;
+  }
+  #wallet kbd {
+    display: none;
+  }
+  #panel.desk {
+    padding: 17px;
+  }
+  #hud header {
+    gap: 7px;
+  }
+  .desk .tabs {
+    margin: 9px 0;
+  }
+  .desk .sample {
+    height: clamp(135px, 24dvh, 210px);
+  }
+}

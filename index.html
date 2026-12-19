@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#78caff" />
+    <title>晴湾漫游 · 世界旅行</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="晴湾湖谷三维旅行世界"></canvas>
+    <div id="hud">
+      <header>
+        <div id="location">
+          <svg
+            class="emblem"
+            viewBox="0 0 56 56"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <clipPath id="clip"><circle cx="28" cy="28" r="25" /></clipPath>
+            </defs>
+            <g clip-path="url(#clip)">
+              <path fill="#9cdef0" d="M0 0h56v56H0z" />
+              <circle fill="#ffdc68" cx="36" cy="17" r="8" />
+              <path fill="#477785" d="M-2 41 20 10 42 42Z" />
+              <path fill="white" d="m11 23 9-13 10 15-8-4-3 4-3-4Z" />
+              <path fill="#317965" d="M16 42 39 23l23 18v17H0Z" />
+              <path fill="#8bc44f" d="M0 30q28 1 54 18v10H0Z" />
+              <path
+                fill="#fef0a4"
+                d="M32 35Q15 39 30 45l-9 11h13l5-10q-22-7-7-11Z"
+              />
+            </g>
+            <circle cx="28" cy="28" r="25" stroke="#fffdf3" stroke-width="3" />
+          </svg>
+          <div>
+            <h1>晴湾湖谷</h1>
+            <div class="weather">
+              <i data-lucide="sun"></i><b id="clock">09:30</b><span></span>第
+              <b id="day">1</b> 天
+            </div>
+          </div>
+        </div>
+        <button id="progress" class="glass" title="查看旅行手册">
+          <i data-lucide="flag"></i>景点打卡 <strong id="count">0 / 9</strong
+          ><i data-lucide="chevron-right"></i>
+        </button>
+        <button id="wallet" class="glass" title="旅行背包 · 委托、纪念品和旅费 (B)"><i data-lucide="backpack"></i>旅行背包 <strong>160</strong><small></small><kbd>B</kbd></button>
+      </header>
+      <div id="compass">
+        <div id="ticks"></div>
+        <div id="northLine"></div>
+      </div>
+      <nav>
+        <button
+          class="glass"
+          id="regions"
+          title="世界旅行 · 切换地区 (G)"
+          aria-label="世界旅行 · 切换地区 (G)"
+        >
+          <i data-lucide="globe"></i><span>世界旅行</span><kbd>G</kbd>
+        </button>
+        <button
+          class="round"
+          id="journal"
+          aria-label="旅行手册 (J)"
+          title="旅行手册 (J)"
+        >
+          <i data-lucide="book-open"></i>
+        </button>
+        <button
+          class="round"
+          id="sound"
+          aria-label="开启环境音"
+          title="开启环境音"
+        >
+          <i data-lucide="volume-x"></i>
+        </button>
+        <button
+          class="round"
+          id="settings"
+          aria-label="游戏设置"
+          title="游戏设置"
+        >
+          <i data-lucide="settings"></i>
+        </button>
+      </nav>
+      <button id="marker">
+        <span class="tag"
+          ><i data-lucide="map-pin"></i><b id="target"></b
+          ><em id="distance"></em></span
+        ><span id="stem"></span><span class="diamond"></span>
+      </button>
+      <button id="mapButton" title="打开地图 (M)" aria-label="探索地图 (M)">
+        <canvas width="450" height="450" id="radar"></canvas
+        ><span class="n">N</span
+        ><span class="mapBadge"><i data-lucide="map"></i><kbd>M</kbd></span>
+      </button>
+      <div id="hints" class="glass">
+        <span><kbd>W</kbd><kbd>S</kbd> 前后</span
+        ><span><kbd>A</kbd><kbd>D</kbd> 转向</span
+        ><span><kbd>Shift</kbd> 奔跑</span><span><kbd>空格</kbd> 跳跃</span>
+      </div>
+      <div id="actions">
+        <button id="garage" class="glass" title="旅行车库 (V)" aria-label="旅行车库 (V)"><i data-lucide="car-front"></i><span>载具</span><kbd>V</kbd></button>
+        <button id="shoot" class="round" aria-label="拍照 (C)" title="拍照 (C)">
+          <i data-lucide="camera"></i><kbd>C</kbd>
+        </button>
+      </div>
+      <div id="dashboard" class="glass" hidden>
+        <div class="instruments"><b id="driveName"></b><strong id="speed"></strong><small>km/h</small><span id="altitude"></span></div>
+        <div id="driveHelp"></div>
+        <button id="park"><kbd>F</kbd><span>下车</span></button>
+      </div>
+      <div id="pedals" hidden><button class="round" data-key="KeyQ" aria-label="上升">升</button><button class="round" data-key="KeyE" aria-label="下降">降</button><button class="round" data-key="Space" aria-label="刹车">刹</button></div>
+      <div id="stick"><div></div></div>
+      <button class="round" id="jump" aria-label="跳跃">
+        <i data-lucide="arrow-up"></i>
+      </button>
+      <button id="interact" class="glass" hidden><kbd>F</kbd><span></span></button>
+      <button id="rest" class="glass" hidden><kbd>R</kbd><span></span></button>
+      <button id="check" class="primary" hidden>
+        <kbd>E</kbd><span></span>
+      </button>
+    </div>
+    <div id="photoHud" hidden>
+      <button id="exitPhoto" class="round" aria-label="退出拍照">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="frame"></div>
+      <div id="lens" hidden><button class="glass" id="iris" aria-label="切换光圈">全景深</button><span>轻点画面对焦</span></div>
+      <div id="focusPoint" hidden></div>
+      <div class="shutters">
+        <button id="self" class="round" aria-label="显示或隐藏旅行者">
+          <i data-lucide="user-round"></i></button
+        ><button id="snap" aria-label="按下快门"></button
+        ><button id="zoom" class="round">1×</button>
+      </div>
+    </div>
+    <dialog id="panel">
+      <div class="heading">
+        <h2></h2>
+        <button class="round" id="close" aria-label="关闭">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <section></section>
+    </dialog>
+    <div id="toast" hidden></div>
+    <div id="flash"></div>
+    <div id="loading">
+      <i data-lucide="mountain-snow"></i><b>晴湾漫游</b
+      ><small>正在铺开山谷地图…</small>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

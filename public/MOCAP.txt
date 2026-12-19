@@ -1,0 +1,7 @@
+Locomotion tracks adapted from CMU Graphics Lab Motion Capture Database.
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
+Subject 02: trial 01 (walk), trial 03 (run/jog), 120 Hz.
+https://mocap.cs.cmu.edu/subjects/02/02_01.amc
+https://mocap.cs.cmu.edu/subjects/02/02_03.amc
+https://mocap.cs.cmu.edu/faqs.php: “The motion capture data may be copied, modified, or redistributed without permission.”
+In-place excerpts, joint selection, retargeting and resampling: tools/bake_motion.py.

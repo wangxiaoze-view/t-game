@@ -1,0 +1,13 @@
+Car Concept — geometry adaptation used in 星港都会 (regions/models/Coupe.glb)
+
+© 2024 Darmstadt Graphics Group GmbH. Original model and textures by Eric Chadwick.
+Source: https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Modifications for 晴湾漫游: extracted exterior geometry, removed texture maps,
+logo artwork and interior, simplified and combined meshes, changed dimensions,
+replaced materials and added per-instance paint and environment reflections.
+The drivable GT also replaces fixed wheels with animated assemblies and adds
+brakes, spoiler, rear lighting, license plate, diffuser and exhaust geometry.
+No endorsement is implied.
